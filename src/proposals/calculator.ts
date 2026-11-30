@@ -102,8 +102,6 @@ export function buildProposal(input: unknown): Proposal {
   const subtotalUsd = fromCents(subtotalCents);
   const discountUsd = fromCents(discountCents);
   const totalUsd = fromCents(totalCents);
-  // Discount in USD first, then one conversion of the net. Rounding the
-  // converted subtotal before the discount moves a half-unit the other way.
   const total = convert(totalUsd, "USD", currency);
 
   return {
